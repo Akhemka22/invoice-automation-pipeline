@@ -1,0 +1,67 @@
+# ─── Secrets ──────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+credentials/
+*.pem
+*.key
+*.p12
+credentials*.json
+token*.json
+client_secret*.json
+*service-account*.json
+*service_account*.json
+
+# ─── Real business data (invoices, exports, logs) ────────────────────────────
+*.pdf
+*.PDF
+*.jpg
+*.jpeg
+*.JPG
+*.JPEG
+*.png
+*.PNG
+*.heic
+*.HEIC
+*.heif
+*.webp
+*.csv
+*.xlsx
+*.xls
+logs/
+*.log
+heartbeat
+# Fake, made-up sample invoices are allowed
+!samples/*.pdf
+
+# ─── Internal notes & deployment files with business identifiers ─────────────
+CLAUDE.md
+.claude/
+*-fix.md
+deploy-cpanel/
+
+# ─── Node ─────────────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+.npm/
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ─── OS / IDE ─────────────────────────────────────────────────────────────────
+.DS_Store
+*.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# ─── Local backups ────────────────────────────────────────────────────────────
+.git_old_backup/

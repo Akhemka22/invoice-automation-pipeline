@@ -1,0 +1,12 @@
+SAMPLE INVOICE - FAKE DATA FOR DEMO ONLY
+Example Apparel Co. (fictional supplier)
+12 Placeholder Road, Sample City 000000
+Invoice No: DEMO/0042/26-27 Date: 01-04-2026
+Bill To: Demo Retail Store (fictional buyer)
+
+Sl	Description	HSN	Size	Qty	Unit	Rate	GST %	Amount
+1	Cotton Shirt - Blue	620520	M	12	PCS.	450.00	5	5,400.00
+2	Cotton Shirt - White	620520	L	10	PCS.	450.00	5	4,500.00
+3	Denim Jeans - Slim	620342	32	8	PCS.	899.00	5	7,192.00
+4	Kids T-Shirt Printed	610910	S	20	PCS.	199.00	5	3,980.00
+5	Track Pant - Black	610463	XL	6	PCS.	549.00	5	3,294.00

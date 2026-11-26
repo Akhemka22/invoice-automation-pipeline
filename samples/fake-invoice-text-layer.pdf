@@ -1,0 +1,117 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 3088 >>
+stream
+BT /F1 8 Tf 40 800 Td (SAMPLE INVOICE - FAKE DATA FOR DEMO ONLY) Tj ET
+BT /F2 14 Tf 40 780 Td (Example Apparel Co. \(fictional supplier\)) Tj ET
+BT /F1 9 Tf 40 764 Td (12 Placeholder Road, Sample City 000000) Tj ET
+BT /F2 10 Tf 40 740 Td (Invoice No: DEMO/0042/26-27) Tj ET
+BT /F1 10 Tf 360 740 Td (Date: 01-04-2026) Tj ET
+BT /F1 9 Tf 40 724 Td (Bill To: Demo Retail Store \(fictional buyer\)) Tj ET
+40 700 m 555 700 l S
+40 680 m 555 680 l S
+40 660 m 555 660 l S
+40 640 m 555 640 l S
+40 620 m 555 620 l S
+40 600 m 555 600 l S
+40 580 m 555 580 l S
+40 700 m 40 580 l S
+68 700 m 68 580 l S
+218 700 m 218 580 l S
+270 700 m 270 580 l S
+310 700 m 310 580 l S
+350 700 m 350 580 l S
+390 700 m 390 580 l S
+450 700 m 450 580 l S
+495 700 m 495 580 l S
+555 700 m 555 580 l S
+BT /F2 8 Tf 43 686 Td (Sl) Tj ET
+BT /F2 8 Tf 71 686 Td (Description) Tj ET
+BT /F2 8 Tf 221 686 Td (HSN) Tj ET
+BT /F2 8 Tf 273 686 Td (Size) Tj ET
+BT /F2 8 Tf 313 686 Td (Qty) Tj ET
+BT /F2 8 Tf 353 686 Td (Unit) Tj ET
+BT /F2 8 Tf 393 686 Td (Rate) Tj ET
+BT /F2 8 Tf 453 686 Td (GST %) Tj ET
+BT /F2 8 Tf 498 686 Td (Amount) Tj ET
+BT /F1 8 Tf 43 666 Td (1) Tj ET
+BT /F1 8 Tf 71 666 Td (Cotton Shirt - Blue) Tj ET
+BT /F1 8 Tf 221 666 Td (620520) Tj ET
+BT /F1 8 Tf 273 666 Td (M) Tj ET
+BT /F1 8 Tf 313 666 Td (12) Tj ET
+BT /F1 8 Tf 353 666 Td (PCS.) Tj ET
+BT /F1 8 Tf 393 666 Td (450.00) Tj ET
+BT /F1 8 Tf 453 666 Td (5) Tj ET
+BT /F1 8 Tf 498 666 Td (5,400.00) Tj ET
+BT /F1 8 Tf 43 646 Td (2) Tj ET
+BT /F1 8 Tf 71 646 Td (Cotton Shirt - White) Tj ET
+BT /F1 8 Tf 221 646 Td (620520) Tj ET
+BT /F1 8 Tf 273 646 Td (L) Tj ET
+BT /F1 8 Tf 313 646 Td (10) Tj ET
+BT /F1 8 Tf 353 646 Td (PCS.) Tj ET
+BT /F1 8 Tf 393 646 Td (450.00) Tj ET
+BT /F1 8 Tf 453 646 Td (5) Tj ET
+BT /F1 8 Tf 498 646 Td (4,500.00) Tj ET
+BT /F1 8 Tf 43 626 Td (3) Tj ET
+BT /F1 8 Tf 71 626 Td (Denim Jeans - Slim) Tj ET
+BT /F1 8 Tf 221 626 Td (620342) Tj ET
+BT /F1 8 Tf 273 626 Td (32) Tj ET
+BT /F1 8 Tf 313 626 Td (8) Tj ET
+BT /F1 8 Tf 353 626 Td (PCS.) Tj ET
+BT /F1 8 Tf 393 626 Td (899.00) Tj ET
+BT /F1 8 Tf 453 626 Td (5) Tj ET
+BT /F1 8 Tf 498 626 Td (7,192.00) Tj ET
+BT /F1 8 Tf 43 606 Td (4) Tj ET
+BT /F1 8 Tf 71 606 Td (Kids T-Shirt Printed) Tj ET
+BT /F1 8 Tf 221 606 Td (610910) Tj ET
+BT /F1 8 Tf 273 606 Td (S) Tj ET
+BT /F1 8 Tf 313 606 Td (20) Tj ET
+BT /F1 8 Tf 353 606 Td (PCS.) Tj ET
+BT /F1 8 Tf 393 606 Td (199.00) Tj ET
+BT /F1 8 Tf 453 606 Td (5) Tj ET
+BT /F1 8 Tf 498 606 Td (3,980.00) Tj ET
+BT /F1 8 Tf 43 586 Td (5) Tj ET
+BT /F1 8 Tf 71 586 Td (Track Pant - Black) Tj ET
+BT /F1 8 Tf 221 586 Td (610463) Tj ET
+BT /F1 8 Tf 273 586 Td (XL) Tj ET
+BT /F1 8 Tf 313 586 Td (6) Tj ET
+BT /F1 8 Tf 353 586 Td (PCS.) Tj ET
+BT /F1 8 Tf 393 586 Td (549.00) Tj ET
+BT /F1 8 Tf 453 586 Td (5) Tj ET
+BT /F1 8 Tf 498 586 Td (3,294.00) Tj ET
+BT /F2 9 Tf 380 560 Td (Sub Total: 24,366.00) Tj ET
+BT /F1 9 Tf 380 546 Td (GST: 1,218.30) Tj ET
+BT /F2 10 Tf 380 532 Td (Grand Total: 25,584.30) Tj ET
+BT /F1 8 Tf 40 120 Td (Bank details: \(omitted - sample document\)) Tj ET
+BT /F1 7 Tf 40 60 Td (This document is fictional and was generated for demonstration purposes.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003391 00000 n 
+0000003461 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3536
+%%EOF

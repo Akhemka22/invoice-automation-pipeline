@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Upload</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px;
+      color: #1a202c;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .logo svg { flex-shrink: 0; }
+
+    .logo-text h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a202c;
+      line-height: 1.2;
+    }
+
+    .logo-text p {
+      font-size: 13px;
+      color: #718096;
+      margin-top: 2px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin-bottom: 28px;
+    }
+
+    .drop-zone {
+      border: 2px dashed #cbd5e0;
+      border-radius: 12px;
+      padding: 40px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #f7fafc;
+      position: relative;
+    }
+
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: #48bb78;
+      background: #f0fff4;
+    }
+
+    .drop-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .drop-zone-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .drop-zone h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 6px;
+    }
+
+    .drop-zone p {
+      font-size: 13px;
+      color: #718096;
+    }
+
+    .drop-zone .browse {
+      color: #38a169;
+      font-weight: 600;
+    }
+
+    .file-info {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #a0aec0;
+    }
+
+    .file-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f7fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .file-item .file-icon { font-size: 18px; flex-shrink: 0; }
+    .file-item .file-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #2d3748; }
+    .file-item .file-size { color: #a0aec0; font-size: 12px; flex-shrink: 0; }
+    .file-item .remove-btn {
+      background: none; border: none; cursor: pointer;
+      color: #e53e3e; font-size: 16px; flex-shrink: 0; padding: 0 2px;
+      line-height: 1;
+    }
+
+    .file-item.status-ok    { border-color: #68d391; background: #f0fff4; }
+    .file-item.status-error { border-color: #fc8181; background: #fff5f5; }
+
+    .file-item .status-badge {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #38a169;
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: #2f855a; }
+    .btn-primary:disabled { background: #9ae6b4; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #edf2f7;
+      color: #4a5568;
+    }
+
+    .btn-secondary:hover:not(:disabled) { background: #e2e8f0; }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .progress-bar-wrap {
+      margin-top: 16px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      height: 6px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #38a169;
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .summary {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .summary.success { background: #f0fff4; color: #276749; border: 1px solid #9ae6b4; }
+    .summary.error   { background: #fff5f5; color: #9b2335; border: 1px solid #fc8181; }
+    .summary.partial { background: #fffbeb; color: #7b6000; border: 1px solid #fcd34d; }
+
+    .limit-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #a0aec0;
+      text-align: center;
+    }
+
+    .password-wrap {
+      margin-bottom: 20px;
+    }
+
+    .password-wrap label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4a5568;
+      margin-bottom: 6px;
+    }
+
+    .password-wrap input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .password-wrap input:focus { border-color: #38a169; }
+
+    .password-field {
+      position: relative;
+    }
+
+    .password-field input {
+      padding-right: 44px;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      color: #a0aec0;
+      padding: 0;
+    }
+
+    .toggle-pw:hover { color: #4a5568; }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px; }
+      .actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Logo -->
+  <div class="logo">
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="44" height="44" rx="10" fill="#38a169"/>
+      <path d="M14 12h10l6 6v14a2 2 0 01-2 2H14a2 2 0 01-2-2V14a2 2 0 012-2z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 12v6h6M18 22h8M18 26h8M18 18h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="33" cy="33" r="8" fill="#276749"/>
+      <path d="M30 33l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="logo-text">
+      <h1>Invoice Upload</h1>
+      <p>Auto extraction to Google Sheets</p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Password -->
+  <div class="password-wrap">
+    <label for="password">Access Password</label>
+    <div class="password-field">
+      <input type="password" id="password" placeholder="Enter password to upload" autocomplete="current-password" />
+      <button class="toggle-pw" type="button" onclick="togglePassword()" title="Show/hide password" id="toggleBtn">👁</button>
+    </div>
+  </div>
+
+  <!-- Drop zone -->
+  <div class="drop-zone" id="dropZone">
+    <input type="file" id="fileInput" multiple
+      accept="image/jpeg,image/jpg,image/png,image/webp,image/heic,application/pdf" />
+    <div class="drop-zone-icon">📂</div>
+    <h2>Drag & drop invoices here</h2>
+    <p>or <span class="browse">browse files</span></p>
+    <p class="file-info">JPG · PNG · WEBP · HEIC · PDF &nbsp;·&nbsp; Max 20 files &nbsp;·&nbsp; 20 MB each</p>
+  </div>
+
+  <!-- File list -->
+  <div class="file-list" id="fileList"></div>
+
+  <!-- Progress -->
+  <div class="progress-bar-wrap" id="progressWrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary" id="summary"></div>
+
+  <!-- Buttons -->
+  <div class="actions">
+    <button class="btn btn-secondary" id="clearBtn" disabled onclick="clearAll()">Clear</button>
+    <button class="btn btn-primary"   id="uploadBtn" disabled onclick="startUpload()">Upload Invoices</button>
+  </div>
+
+  <p class="limit-note">Maximum 20 files per batch · Files are processed one by one</p>
+</div>
+
+<script>
+  // ── Config ──────────────────────────────────────────────────────────────────
+  const API_URL      = 'http://localhost:3001/api/upload'; // change to your server IP when deployed
+  const MAX_FILES    = 20;
+  const MAX_BYTES    = 20 * 1024 * 1024; // 20 MB
+  const ACCEPTED     = ['image/jpeg','image/jpg','image/png','image/webp','image/heic','application/pdf'];
+
+  // ── State ───────────────────────────────────────────────────────────────────
+  let selectedFiles = [];
+
+  // ── DOM refs ────────────────────────────────────────────────────────────────
+  const dropZone   = document.getElementById('dropZone');
+  const fileInput  = document.getElementById('fileInput');
+  const fileList   = document.getElementById('fileList');
+  const uploadBtn  = document.getElementById('uploadBtn');
+  const clearBtn   = document.getElementById('clearBtn');
+  const progressWrap = document.getElementById('progressWrap');
+  const progressBar  = document.getElementById('progressBar');
+  const summary    = document.getElementById('summary');
+  const passwordEl = document.getElementById('password');
+
+  // ── Drag & drop events ───────────────────────────────────────────────────────
+  dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    addFiles([...e.dataTransfer.files]);
+  });
+
+  fileInput.addEventListener('change', () => {
+    addFiles([...fileInput.files]);
+    fileInput.value = '';
+  });
+
+  // ── Add files ────────────────────────────────────────────────────────────────
+  function addFiles(incoming) {
+    const errors = [];
+
+    for (const file of incoming) {
+      if (selectedFiles.length >= MAX_FILES) {
+        errors.push(`Max ${MAX_FILES} files allowed — some files were skipped.`);
+        break;
+      }
+      if (!ACCEPTED.includes(file.type) && !file.name.toLowerCase().endsWith('.heic')) {
+        errors.push(`"${file.name}" is not a supported type.`);
+        continue;
+      }
+      if (file.size > MAX_BYTES) {
+        errors.push(`"${file.name}" exceeds 20 MB limit.`);
+        continue;
+      }
+      if (selectedFiles.find(f => f.name === file.name && f.size === file.size)) continue;
+      selectedFiles.push(file);
+    }
+
+    if (errors.length) showSummary(errors.join(' '), 'error');
+    renderFileList();
+    updateButtons();
+  }
+
+  function removeFile(index) {
+    selectedFiles.splice(index, 1);
+    renderFileList();
+    updateButtons();
+  }
+
+  function clearAll() {
+    selectedFiles = [];
+    renderFileList();
+    updateButtons();
+    hideSummary();
+    progressWrap.style.display = 'none';
+  }
+
+  // ── Render file list ─────────────────────────────────────────────────────────
+  function renderFileList(statuses = []) {
+    fileList.innerHTML = '';
+    selectedFiles.forEach((file, i) => {
+      const st = statuses[i];
+      const div = document.createElement('div');
+      div.className = 'file-item' + (st === 'ok' ? ' status-ok' : st === 'error' ? ' status-error' : '');
+
+      const icon = file.type === 'application/pdf' ? '📄' :
+                   file.type.startsWith('image/')  ? '🖼️' : '📎';
+
+      div.innerHTML = `
+        <span class="file-icon">${icon}</span>
+        <span class="file-name" title="${esc(file.name)}">${esc(file.name)}</span>
+        <span class="file-size">${formatSize(file.size)}</span>
+        ${st === 'ok'    ? '<span class="status-badge">✅</span>' :
+          st === 'error' ? '<span class="status-badge">❌</span>' :
+          `<button class="remove-btn" onclick="removeFile(${i})" title="Remove">✕</button>`}
+      `;
+      fileList.appendChild(div);
+    });
+  }
+
+  function updateButtons() {
+    const has = selectedFiles.length > 0;
+    uploadBtn.disabled = !has;
+    clearBtn.disabled  = !has;
+  }
+
+  // ── Upload ───────────────────────────────────────────────────────────────────
+  async function startUpload() {
+    const password = passwordEl.value.trim();
+    if (!password) {
+      showSummary('Please enter the access password.', 'error');
+      passwordEl.focus();
+      return;
+    }
+
+    uploadBtn.disabled = true;
+    clearBtn.disabled  = true;
+    hideSummary();
+
+    progressWrap.style.display = 'block';
+    progressBar.style.width    = '0%';
+
+    const statuses = new Array(selectedFiles.length).fill(null);
+    let ok = 0, fail = 0;
+
+    for (let i = 0; i < selectedFiles.length; i++) {
+      const file = selectedFiles[i];
+      const form = new FormData();
+      form.append('invoice', file, file.name);
+
+      try {
+        const res = await fetch(API_URL, {
+          method:  'POST',
+          headers: { 'x-upload-password': password },
+          body:    form,
+        });
+
+        if (res.ok) {
+          statuses[i] = 'ok';
+          ok++;
+        } else {
+          const body = await res.json().catch(() => ({}));
+          statuses[i] = 'error';
+          fail++;
+          console.error(`Failed: ${file.name}`, body);
+        }
+      } catch (err) {
+        statuses[i] = 'error';
+        fail++;
+        console.error(`Network error: ${file.name}`, err);
+      }
+
+      progressBar.style.width = `${Math.round(((i + 1) / selectedFiles.length) * 100)}%`;
+      renderFileList(statuses);
+    }
+
+    // Result summary
+    if (fail === 0) {
+      showSummary(`✅ All ${ok} invoice${ok > 1 ? 's' : ''} uploaded and sent to Google Sheets.`, 'success');
+    } else if (ok === 0) {
+      showSummary(`❌ All ${fail} file${fail > 1 ? 's' : ''} failed. Check password or server connection.`, 'error');
+    } else {
+      showSummary(`⚠️ ${ok} succeeded, ${fail} failed. Check ❌ files above.`, 'partial');
+    }
+
+    uploadBtn.disabled = false;
+    clearBtn.disabled  = false;
+  }
+
+  // ── Helpers ──────────────────────────────────────────────────────────────────
+  function showSummary(msg, type) {
+    summary.textContent  = msg;
+    summary.className    = `summary ${type}`;
+    summary.style.display = 'block';
+  }
+
+  function hideSummary() {
+    summary.style.display = 'none';
+  }
+
+  function formatSize(bytes) {
+    if (bytes < 1024)       return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function togglePassword() {
+    const input = document.getElementById('password');
+    const btn   = document.getElementById('toggleBtn');
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁';
+    }
+  }
+
+  function esc(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+</script>
+
+</body>
+</html>

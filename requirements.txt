@@ -1,0 +1,2 @@
+# Python helper used by src/extractionRouter.js (extract_text.py)
+pdfplumber>=0.11
